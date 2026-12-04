@@ -432,9 +432,12 @@
           var tag = link.getAttribute('data-release-tag');
           var downloadsEl = link.querySelector('[data-release-downloads]');
           if (!tag || !downloadsEl) return;
+          // Mobile releases live in a different repo; the attribute opts a
+          // link into it, everything else defaults to the Windows repo.
+          var repo = link.getAttribute('data-release-repo') || 'frogpaper';
 
           cachedFetch(
-            'https://api.github.com/repos/sunnyskyess420/frogpaper/releases/tags/' + tag,
+            'https://api.github.com/repos/sunnyskyess420/' + repo + '/releases/tags/' + tag,
             { headers: { Accept: 'application/vnd.github+json' } },
             force
           )
