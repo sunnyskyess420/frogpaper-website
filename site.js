@@ -354,7 +354,7 @@
          HTML ON EVERY WINDOWS RELEASE. ***
      ----------------------------------------------------------- */
   var FALLBACK_WIN_INSTALLER =
-    'https://github.com/sunnyskyess420/frogpaper/releases/download/v1.10.1/FrogPaper-Setup-1.10.1.exe';
+    'https://github.com/sunnyskyess420/frogpaper/releases/download/v1.11.0/FrogPaper-Setup-1.11.0.exe';
 
   var releaseLinks = document.querySelectorAll('[data-release-tag]');
   var windowsDownloadSpots = document.querySelectorAll('[data-windows-downloads]');
