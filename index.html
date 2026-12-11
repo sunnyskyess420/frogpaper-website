@@ -52,6 +52,7 @@
     "Connects to 6 AI image providers (Pollinations, Cloudflare Workers AI, Hugging Face, Prodia, Replicate, Fal.ai)",
     "Structured prompt building with negative prompt presets",
     "Visual gallery with tagging and style filters",
+    "Tag-filtered wallpaper rotation",
     "Slideshow automation",
     "Text overlays",
     "Native Windows wallpaper integration"
@@ -340,7 +341,7 @@
         </article>
         <article class="feature-card">
           <h3>A gallery that keeps up.</h3>
-          <p>Set and rotate your Windows wallpaper. Browse Gallery, Favorites, Manual and Styled views, use Ctrl+click for multi-select tagging, and navigate with the full keyboard.</p>
+          <p>Set and rotate your Windows wallpaper. Browse Gallery, Favorites, Manual and Styled views, tag images with Tag Image or Auto-Tag All, filter the rotation by tag in Settings &rarr; Slideshow, and navigate with the full keyboard.</p>
         </article>
         <article class="feature-card" id="sync">
           <h3>Your library, backed up.</h3>
@@ -663,7 +664,7 @@ sha256sum FrogPaper-release-signed.apk</code></pre>
         <article class="step">
           <span class="step-number">03 · Set &amp; enjoy</span>
           <h3>Make it your wallpaper.</h3>
-          <p>Set it with one click. Rotate your collection automatically, and on Windows enable optional cloud backup.</p>
+          <p>Set it with one click. Rotate your collection automatically &mdash; optionally limited to the gallery tags you tick &mdash; and on Windows enable optional cloud backup.</p>
         </article>
       </div>
 
@@ -707,15 +708,15 @@ sha256sum FrogPaper-release-signed.apk</code></pre>
       <div class="release-grid">
         <article class="release-card">
           <h3>Choose your rotation</h3>
-          <p>Settings &rarr; Slideshow gains a <strong>Tags in Rotation</strong> card: every gallery tag gets a checkbox with its wallpaper count, plus Select all, Select none and Refresh list. Tick &ldquo;cozy&rdquo; and &ldquo;night&rdquo; and only wallpapers carrying those tags may appear.</p>
+          <p>Settings &rarr; Slideshow gains a <strong>Tags in Rotation</strong> card listing every gallery tag with a checkbox and its wallpaper count. Tick one or more and only wallpapers carrying at least one ticked tag may appear on the desktop &mdash; tick &ldquo;cozy &amp; night&rdquo; and the rotation serves exactly that. Untick everything and every wallpaper rotates, exactly as before.</p>
         </article>
         <article class="release-card">
-          <h3>Instant, saved, safe</h3>
-          <p>Ticks take effect on the next rotation &mdash; no restart needed &mdash; and are kept by the normal Save button. Nothing ticked means every wallpaper rotates, exactly as before, so existing installs need no changes. Favorites and Styled sources stay unfiltered on purpose.</p>
+          <h3>Your tags, your rules</h3>
+          <p>Tags come from the Gallery &mdash; <strong>Tag Image</strong> on a selection or <strong>Auto-Tag All</strong> &mdash; and the card shows how many wallpapers each tag covers, with Select all, Select none and Refresh list buttons plus a live summary. Ticks save with the normal Save button and survive restarts.</p>
         </article>
         <article class="release-card">
-          <h3>Details that hold up</h3>
-          <p>The status line shows <code>&middot; N tags</code> while a filter is active, the source preview lists the ticked tags, and tag membership is cached so the once-per-second status refresh never slows the app down. 24 new tests cover the whole feature.</p>
+          <h3>Instant, safe, honest</h3>
+          <p>Ticks apply on the next rotation &mdash; no restart needed. The status line shows <code>&middot; N tags</code> while a filter is active and the source preview lists the ticked tags. Favorites and Styled sources stay unfiltered on purpose: they rotate copies that do not carry the original&rsquo;s tags. 24 new tests cover the whole feature.</p>
         </article>
       </div>
 
