@@ -42,17 +42,18 @@
   "name": "FrogPaper Desktop",
   "applicationCategory": "DesktopApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.11.0",
-  "datePublished": "2026-12-11",
+  "softwareVersion": "1.12.0",
+  "datePublished": "2026-12-12",
   "description": "A cozy, free and open-source AI wallpaper studio for Windows. Generate, curate and rotate wallpapers with 6 AI image generation providers, structured prompt building with negative prompt presets, a visual gallery with tagging and style filters, slideshow automation, text overlays, and native Windows wallpaper integration. No browser, no server, no account.",
   "url": "https://sunnyskyess420.github.io/frogpaper-website/",
-  "downloadUrl": "https://github.com/sunnyskyess420/frogpaper/releases/download/v1.11.0/FrogPaper-Setup-1.11.0.exe",
+  "downloadUrl": "https://github.com/sunnyskyess420/frogpaper/releases/download/v1.12.0/FrogPaper-Setup-1.12.0.exe",
   "screenshot": "https://sunnyskyess420.github.io/frogpaper-website/frogpaper-preview.jpg",
   "featureList": [
     "Connects to 6 AI image providers (Pollinations, Cloudflare Workers AI, Hugging Face, Prodia, Replicate, Fal.ai)",
     "Structured prompt building with negative prompt presets",
     "Visual gallery with tagging and style filters",
     "Tag-filtered wallpaper rotation",
+    "Optional Christmas pack for festive-only random prompts",
     "Slideshow automation",
     "Text overlays",
     "Native Windows wallpaper integration"
@@ -152,7 +153,7 @@
       <p class="hero-lede">Meet FrogPaper, your cozy, frog-themed AI wallpaper studio for Windows and Android. Turn a few words into a world of your own — then make it your wallpaper.</p>
 
       <div class="hero-actions">
-        <a class="btn btn-mint" href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.11.0/FrogPaper-Setup-1.11.0.exe" data-windows-download download>
+        <a class="btn btn-mint" href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.12.0/FrogPaper-Setup-1.12.0.exe" data-windows-download download>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg>
           Download for Windows
         </a>
@@ -164,7 +165,7 @@
 
       <p class="hero-meta">
         <span>Free &amp; open source</span>
-        <span>Windows <span data-windows-version>v1.11.0</span></span>
+        <span>Windows <span data-windows-version>v1.12.0</span></span>
         <span>Android <span data-android-version>v1.17.0</span></span>
       </p>
 
@@ -228,7 +229,7 @@
           </div>
 
           <div class="platform-foot">
-            <p class="platform-meta">Windows · <span data-windows-version>v1.11.0</span> · 64-bit installer<span data-windows-downloads></span></p>
+            <p class="platform-meta">Windows · <span data-windows-version>v1.12.0</span> · 64-bit installer<span data-windows-downloads></span></p>
             <a class="btn btn-mint btn-block" href="#windows">Explore Windows</a>
           </div>
         </article>
@@ -318,10 +319,10 @@
           <h2>Big ideas deserve a bigger canvas.</h2>
           <p class="lede">Generate, style, sort and sync a whole wallpaper library. The full studio for your PC — no browser, no server, just your desktop and your imagination.</p>
           <div class="split-actions">
-            <a class="btn btn-mint" href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.11.0/FrogPaper-Setup-1.11.0.exe" data-windows-download download>Download for Windows</a>
-            <a class="btn btn-outline" href="#release">What's new in <span data-windows-version>v1.11.0</span></a>
+            <a class="btn btn-mint" href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.12.0/FrogPaper-Setup-1.12.0.exe" data-windows-download download>Download for Windows</a>
+            <a class="btn btn-outline" href="#release">What's new in <span data-windows-version>v1.12.0</span></a>
           </div>
-          <p class="split-meta">Windows · <span data-windows-version>v1.11.0</span> · 64-bit installer · <span data-windows-size>72 MB</span><span data-windows-downloads></span></p>
+          <p class="split-meta">Windows · <span data-windows-version>v1.12.0</span> · 64-bit installer · <span data-windows-size>72 MB</span><span data-windows-downloads></span></p>
           <p class="download-reassure">No account required. Wallpapers stay on your PC. <a href="https://github.com/sunnyskyess420/frogpaper/releases" target="_blank" rel="noopener">All Windows releases →</a></p>
         </div>
 
@@ -701,30 +702,31 @@ sha256sum FrogPaper-release-signed.apk</code></pre>
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Release notes</p>
-        <h2>What's new in <span data-windows-version>v1.11.0</span></h2>
-        <p class="lede">Tag-filtered rotation &mdash; tick the gallery tags you want on your desktop, and only those wallpapers rotate.</p>
+        <h2>What's new in <span data-windows-version>v1.12.0</span></h2>
+        <p class="lede">Christmas pack &mdash; one tick under the Random button keeps the dice and all seven pickers on festive options, and leaves the rest of the year alone.</p>
       </div>
 
       <div class="release-grid">
         <article class="release-card">
-          <h3>Choose your rotation</h3>
-          <p>Settings &rarr; Slideshow gains a <strong>Tags in Rotation</strong> card listing every gallery tag with a checkbox and its wallpaper count. Tick one or more and only wallpapers carrying at least one ticked tag may appear on the desktop &mdash; tick &ldquo;cozy &amp; night&rdquo; and the rotation serves exactly that. Untick everything and every wallpaper rotates, exactly as before.</p>
+          <h3>One switch, festive only</h3>
+          <p>A new <strong>Christmas pack</strong> checkbox sits under the sidebar&rsquo;s Random button. Ticked, the dice and all seven pickers &mdash; subject, setting, style, lighting, colour, mood, atmosphere &mdash; draw only from a curated holiday set, so a roll can no longer land on a cyber ninja in a neon alley. Untick it and the full year-round vocabulary is back.</p>
         </article>
         <article class="release-card">
-          <h3>Your tags, your rules</h3>
-          <p>Tags come from the Gallery &mdash; <strong>Tag Image</strong> on a selection or <strong>Auto-Tag All</strong> &mdash; and the card shows how many wallpapers each tag covers, with Select all, Select none and Refresh list buttons plus a live summary. Ticks save with the normal Save button and survive restarts.</p>
+          <h3>Santa, snowmen, gingerbread</h3>
+          <p><strong>43 subjects</strong> &mdash; Santa, reindeer, snowmen, gingerbread houses and villages, nutcrackers, toy soldiers, elves, candlelit wreaths, a toy train under the tree. <strong>24 settings</strong> &mdash; Christmas markets at dusk, candlelit churches, frost-covered windows, rooftops under falling snow &mdash; plus festive styles, lighting and moods, and <strong>12 colour pairs</strong> from crimson and emerald to frosted silver.</p>
         </article>
         <article class="release-card">
-          <h3>Instant, safe, honest</h3>
-          <p>Ticks apply on the next rotation &mdash; no restart needed. The status line shows <code>&middot; N tags</code> while a filter is active and the source preview lists the ticked tags. Favorites and Styled sources stay unfiltered on purpose: they rotate copies that do not carry the original&rsquo;s tags. 24 new tests cover the whole feature.</p>
+          <h3>Off by default, and it stays off</h3>
+          <p>The tick saves to <code>config.json</code> and comes back on your next launch &mdash; but FrogPaper never switches it on for you in December and never changes your theme. The lists are plain data in <code>christmas_pack.json</code>, so you can edit them, and frog cameos stay muted while it is on. 33 new tests, including one that fails if the checkbox is not actually on screen.</p>
         </article>
       </div>
 
-      <p class="release-checksum">Installer SHA-256: <code data-windows-sha256>3BB68E455ABBB92A79BE1B65FC2A694F6B03C5151D4D4B72B47305E697AFD548</code></p>
+      <p class="release-checksum">Installer SHA-256: <code data-windows-sha256>D41CD0215A438628BF54E0DBA7C719CC21E7F7976049F335B780585FF5FAD8AE</code></p>
 
       <details class="version-block" id="changelog">
-        <summary class="version-block-summary">Version history · 24 releases</summary>
+        <summary class="version-block-summary">Version history · 25 releases</summary>
         <ul class="version-list">
+          <li><a href="https://github.com/sunnyskyess420/frogpaper/releases/tag/v1.12.0" target="_blank" rel="noopener" data-release-tag="v1.12.0"><span class="version-tag">v1.12.0</span><span class="version-title">Christmas pack, festive pickers <span class="version-downloads" data-release-downloads></span></span><span class="version-date">December 2026</span></a></li>
           <li><a href="https://github.com/sunnyskyess420/frogpaper/releases/tag/v1.11.0" target="_blank" rel="noopener" data-release-tag="v1.11.0"><span class="version-tag">v1.11.0</span><span class="version-title">Tag-filtered wallpaper rotation <span class="version-downloads" data-release-downloads></span></span><span class="version-date">December 2026</span></a></li>
           <li><a href="https://github.com/sunnyskyess420/frogpaper/releases/tag/v1.10.1" target="_blank" rel="noopener" data-release-tag="v1.10.1"><span class="version-tag">v1.10.1</span><span class="version-title">One-click in-app updates <span class="version-downloads" data-release-downloads></span></span><span class="version-date">November 2026</span></a></li>
           <li><a href="https://github.com/sunnyskyess420/frogpaper/releases/tag/v1.10.0" target="_blank" rel="noopener" data-release-tag="v1.10.0"><span class="version-tag">v1.10.0</span><span class="version-title">Rounded corners and whole-app polish <span class="version-downloads" data-release-downloads></span></span><span class="version-date">November 2026</span></a></li>
@@ -865,7 +867,7 @@ sha256sum FrogPaper-release-signed.apk</code></pre>
             </details>
             <details class="faq-item">
               <summary>Does the latest update change how the app looks?</summary>
-              <div class="faq-answer"><p>1.11.0 is about the slideshow: a new <strong>Tags in Rotation</strong> card in Settings &rarr; Slideshow lets you tick which gallery tags may appear on your desktop &mdash; only tagged wallpapers rotate while any tag is ticked, and nothing ticked means everything rotates as before. 1.10.1 made updates one click inside the app; 1.10.0 was the visual polish pass with rounded cards and readable hover text on every theme.</p></div>
+              <div class="faq-answer"><p>1.12.0 adds an optional <strong>Christmas pack</strong>: a checkbox under the sidebar&rsquo;s Random button that keeps the dice and all seven pickers on festive options &mdash; Santa, snowmen, gingerbread, Christmas markets &mdash; until you untick it. It is off by default, never switches itself on, and never changes your theme. 1.11.0 added tag-filtered rotation; 1.10.1 made updates one click inside the app.</p></div>
             </details>
             <details class="faq-item">
               <summary>Did older versions add frogs to my images without asking?</summary>
@@ -885,7 +887,7 @@ sha256sum FrogPaper-release-signed.apk</code></pre>
         <h2>Take FrogPaper home.</h2>
         <p class="lede">One cozy studio, two screens. Start with a few words and see where your imagination hops.</p>
         <div class="hero-actions">
-          <a class="btn btn-mint" href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.11.0/FrogPaper-Setup-1.11.0.exe" data-windows-download download>
+          <a class="btn btn-mint" href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.12.0/FrogPaper-Setup-1.12.0.exe" data-windows-download download>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg>
             Download for Windows
           </a>
@@ -895,7 +897,7 @@ sha256sum FrogPaper-release-signed.apk</code></pre>
           </a>
         </div>
         <p class="hero-meta">
-          <span>Windows <span data-windows-version>v1.11.0</span> · <span data-windows-size>72 MB</span></span>
+          <span>Windows <span data-windows-version>v1.12.0</span> · <span data-windows-size>72 MB</span></span>
           <span>Android <span data-android-version>v1.17.0</span> · <span data-android-size>76 MB</span> · free APK</span>
           <span>No account needed</span>
         </p>
@@ -918,7 +920,7 @@ sha256sum FrogPaper-release-signed.apk</code></pre>
         </a>
         <p>A cozy AI wallpaper studio. Made for your desktop. Reimagined for your pocket.</p>
         <div class="footer-actions">
-          <a class="btn btn-mint" href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.11.0/FrogPaper-Setup-1.11.0.exe" data-windows-download download>Download for Windows</a>
+          <a class="btn btn-mint" href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.12.0/FrogPaper-Setup-1.12.0.exe" data-windows-download download>Download for Windows</a>
           <a class="btn btn-outline" href="https://github.com/sunnyskyess420/frogpaper-mobile/releases/latest/download/FrogPaper-release-signed.apk" data-android-download download>Get it on Android</a>
         </div>
       </div>
@@ -926,7 +928,7 @@ sha256sum FrogPaper-release-signed.apk</code></pre>
       <div class="footer-col">
         <h4>Get FrogPaper</h4>
         <ul>
-          <li><a href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.11.0/FrogPaper-Setup-1.11.0.exe" data-windows-download download>Download for Windows</a></li>
+          <li><a href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.12.0/FrogPaper-Setup-1.12.0.exe" data-windows-download download>Download for Windows</a></li>
           <li><a href="https://github.com/sunnyskyess420/frogpaper-mobile/releases/latest/download/FrogPaper-release-signed.apk" data-android-download download>Get it on Android</a></li>
           <li><a href="submit-wallpaper.html">Submit a wallpaper</a></li>
           <li><a href="https://photo-sorter-navy.vercel.app/" target="_blank" rel="noopener">Photo Sorter</a></li>
@@ -962,6 +964,6 @@ sha256sum FrogPaper-release-signed.apk</code></pre>
   </div>
 </footer>
 
-<script src="site.js?v=1.8.3" defer></script>
+<script src="site.js?v=1.12.0" defer></script>
 </body>
 </html>
