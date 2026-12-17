@@ -42,7 +42,12 @@
   var sendBtn = document.getElementById('chatSend');
   var statusEl = document.getElementById('chatStatus');
 
-  if (!launcher || !panel || !messagesEl || !inputEl || !sendBtn) return;
+  if (!panel || !messagesEl || !inputEl || !sendBtn) return;
+
+  // Standalone mode (chat.html): no launcher button — the panel is
+  // always open and fills the page.
+  var standalone = !launcher;
+  if (standalone) panel.classList.add('is-open');
 
   var userId = null;
   var userColor = null;
@@ -56,6 +61,8 @@
   var SEND_COOLDOWN = 3000;
   var OPEN_TRAP_MS = 2000;
   var PRESENCE_INTERVAL = 20000;
+
+  if (standalone) openedAt = Date.now();
 
   var soundOn = true;
   try { soundOn = localStorage.getItem('frogChatSound') !== '0'; } catch (e) { /* ignore */ }
@@ -463,7 +470,7 @@
      ----------------------------------------------------------- */
   function setOpen(open) {
     panel.classList.toggle('is-open', open);
-    launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (launcher) launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) {
       openedAt = Date.now();
       unread = 0;
@@ -473,10 +480,12 @@
     }
   }
 
-  launcher.addEventListener('click', function () {
-    setOpen(!panel.classList.contains('is-open'));
-    ping(); // unlock audio on first gesture
-  });
+  if (launcher) {
+    launcher.addEventListener('click', function () {
+      setOpen(!panel.classList.contains('is-open'));
+      ping(); // unlock audio on first gesture
+    });
+  }
 
   if (closeBtn) {
     closeBtn.addEventListener('click', function () { setOpen(false); });
@@ -510,6 +519,11 @@
     }
   });
 
+  // Deep link: ?chat=open opens the panel automatically (used by the apps).
+  if (/[?&]chat=open/.test(window.location.search)) {
+    setOpen(true);
+  }
+
   /* -----------------------------------------------------------
      Resizable panel — drag the bottom-left grip.
      Size persists in localStorage across visits.
@@ -534,10 +548,12 @@
     panel.style.maxHeight = 'none';
   }
 
-  try {
-    var saved = JSON.parse(localStorage.getItem(SIZE_KEY) || 'null');
-    if (saved && saved.w && saved.h) applySize(saved.w, saved.h);
-  } catch (e) { /* ignore corrupt value */ }
+  if (resizeHandle) {
+    try {
+      var saved = JSON.parse(localStorage.getItem(SIZE_KEY) || 'null');
+      if (saved && saved.w && saved.h) applySize(saved.w, saved.h);
+    } catch (e) { /* ignore corrupt value */ }
+  }
 
   window.addEventListener('resize', function () {
     if (window.innerWidth <= 480) {

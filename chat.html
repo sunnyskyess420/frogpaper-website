@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b1220" />
+<title>🐸 The Pond — FrogPaper Community Chat</title>
+<meta name="description" content="The FrogPaper community chat. Talk with other FrogPaper users in real time." />
+<link rel="icon" type="image/png" href="assets/img/favicon.png" />
+<link rel="stylesheet" href="chat.css?v=1.1.1" />
+<style>
+  /* Design tokens (mirrors site.css :root) */
+  :root {
+    --bg: #0b1220;
+    --bg-deep: #080f19;
+    --surface: #101d2a;
+    --surface-soft: #0d1925;
+    --surface-raised: #132232;
+    --border: #203443;
+    --border-strong: #2b4354;
+    --text: #f0f5f2;
+    --muted: #a6b7bd;
+    --muted-dim: #7d9199;
+    --mint: #70e1b1;
+    --mint-bright: #8becc5;
+    --mint-ink: #08120f;
+    --pumpkin: #f2a45f;
+    --radius-lg: 22px;
+    --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    font-family: "Nunito", ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  /* Standalone: panel fills the whole page, no floating chrome */
+  .chat-panel {
+    position: static;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .chat-resize { display: none; }
+</style>
+</head>
+<body>
+
+<div id="chatPanel" class="chat-panel is-open" role="dialog" aria-label="Community chat">
+  <div class="chat-header">
+    <div>
+      <div class="chat-title">🐸 The Pond</div>
+      <span class="chat-subtitle" id="chatSubtitle">Community chat</span>
+    </div>
+    <button id="chatPin" class="chat-icon-btn" type="button" title="Pin a message (admin)" aria-label="Pin a message">📌</button>
+    <button id="chatSound" class="chat-icon-btn" type="button" title="Toggle sounds" aria-label="Toggle chat sounds">🔊</button>
+    <a class="chat-icon-btn" href="/" title="Back to FrogPaper" aria-label="Back to FrogPaper" style="text-decoration:none;">←</a>
+  </div>
+  <div id="chatPinned" class="chat-pinned">
+    <span aria-hidden="true">📌</span>
+    <span id="chatPinnedText"></span>
+  </div>
+  <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+  <div class="chat-input-area">
+    <input id="chatInput" class="chat-input" type="text" placeholder="Say something…" maxlength="500" autocomplete="off" aria-label="Type a chat message" />
+    <button id="chatSend" class="chat-send" type="button" aria-label="Send message">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+    </button>
+  </div>
+  <div id="chatStatus" class="chat-status" aria-live="polite"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+<script src="chat.js?v=1.1.1" defer></script>
+
+</body>
+</html>
