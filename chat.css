@@ -57,6 +57,47 @@
   outline-offset: 3px;
 }
 
+/* Online counter pill in the site nav */
+.online-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.online-pill:hover {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.online-pill[hidden] {
+  display: none;
+}
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 6px rgba(112, 225, 177, 0.7);
+}
+.mobile-nav .online-pill {
+  display: flex;
+  width: 100%;
+  padding: 11px 0;
+  border: none;
+  border-radius: 0;
+  font-size: 17px;
+  justify-content: flex-start;
+}
+
 .chat-panel {
   position: fixed;
   right: 22px;

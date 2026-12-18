@@ -171,9 +171,15 @@
     db.collection('frogpaperPresence')
       .where('lastSeen', '>', cutoff)
       .onSnapshot(function (snapshot) {
-        if (!subtitleEl) return;
-        var n = snapshot.size;
-        subtitleEl.textContent = 'Community chat · ' + n + (n === 1 ? ' frog online' : ' frogs online');
+        if (subtitleEl) {
+          var n = snapshot.size;
+          subtitleEl.textContent = 'Community chat · ' + n + (n === 1 ? ' frog online' : ' frogs online');
+        }
+        document.querySelectorAll('.online-pill').forEach(function (pill) {
+          pill.hidden = false;
+          var countEl = pill.querySelector('.online-count');
+          if (countEl) countEl.textContent = snapshot.size;
+        });
       }, function () {
         if (subtitleEl) subtitleEl.textContent = 'Community chat';
       });
@@ -490,6 +496,13 @@
   if (closeBtn) {
     closeBtn.addEventListener('click', function () { setOpen(false); });
   }
+
+  document.querySelectorAll('.online-pill').forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      setOpen(true);
+      ping();
+    });
+  });
 
   if (soundBtn) {
     function renderSoundBtn() {
