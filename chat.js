@@ -195,8 +195,19 @@
         if (pinnedBar && pinnedText) {
           pinnedBar.classList.toggle('is-visible', !!text);
           pinnedText.textContent = text;
+          var headerEl = pinnedBar.previousElementSibling;
+          if (headerEl) pinnedBar.style.top = headerEl.offsetHeight + 'px';
         }
       }, function () { /* ignore */ });
+
+    if (pinnedBar) {
+      var placePinned = function () {
+        var headerEl = pinnedBar.previousElementSibling;
+        if (headerEl) pinnedBar.style.top = headerEl.offsetHeight + 'px';
+      };
+      placePinned();
+      window.addEventListener('resize', placePinned);
+    }
 
     if (pinBtn) {
       pinBtn.addEventListener('click', function () {

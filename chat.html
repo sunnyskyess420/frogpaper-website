@@ -7,7 +7,7 @@
 <title>🐸 The Pond — FrogPaper Community Chat</title>
 <meta name="description" content="The FrogPaper community chat. Talk with other FrogPaper users in real time." />
 <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-<link rel="stylesheet" href="chat.css?v=1.1.1" />
+<link rel="stylesheet" href="chat.css?v=1.2.0" />
 <style>
   /* Design tokens (mirrors site.css :root) */
   :root {
@@ -39,7 +39,7 @@
 
   /* Standalone: panel fills the whole page, no floating chrome */
   .chat-panel {
-    position: static;
+    position: relative;
     right: auto;
     bottom: auto;
     width: 100%;
@@ -50,6 +50,21 @@
     border: none;
     border-radius: 0;
     box-shadow: none;
+  }
+
+  /* Reserve the status strip so "Connecting…" doesn't shift layout */
+  .chat-status:empty { display: block; }
+
+  /* Overlay the pinned bar so it doesn't push messages down when it appears */
+  .chat-pinned {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 5;
+  }
+  .chat-pinned.is-visible + .chat-messages {
+    padding-top: 46px;
   }
 
   .chat-resize { display: none; }
@@ -84,7 +99,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
-<script src="chat.js?v=1.1.1" defer></script>
+<script src="chat.js?v=1.2.0" defer></script>
 
 </body>
 </html>
