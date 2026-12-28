@@ -67,6 +67,75 @@
   var soundOn = true;
   try { soundOn = localStorage.getItem('frogChatSound') !== '0'; } catch (e) { /* ignore */ }
 
+  // English-only guard. The chat is English only, so messages in
+  // other scripts (Chinese, Japanese, Korean, Cyrillic, Arabic,
+  // Thai, Hindi, Greek, Hebrew, etc.) are blocked from being sent
+  // or edited, and are hidden if they are already in the chat.
+  // Accented Latin letters, numbers, punctuation and emoji are fine.
+  var NON_LATIN_RANGES = [
+    [0x0370, 0x052F], // Greek, Cyrillic
+    [0x0530, 0x058F], // Armenian
+    [0x0590, 0x08FF], // Hebrew, Arabic, Syriac, Thaana, NKo
+    [0x0900, 0x0DFF], // Indic scripts
+    [0x0E00, 0x0EFF], // Thai, Lao
+    [0x0F00, 0x0FFF], // Tibetan
+    [0x1000, 0x109F], // Myanmar
+    [0x10A0, 0x10FF], // Georgian
+    [0x1100, 0x11FF], // Hangul Jamo
+    [0x1200, 0x13FF], // Ethiopic, Cherokee
+    [0x1400, 0x167F], // Canadian Aboriginal
+    [0x16A0, 0x16FF], // Runic
+    [0x1780, 0x18AF], // Khmer, Mongolian
+    [0x1B00, 0x1B7F], // Balinese, Sundanese, etc.
+    [0x2C00, 0x2DFF], // Glagolitic, Coptic, Georgian Supplement
+    [0x2E80, 0x2FDF], // CJK radicals
+    [0x3000, 0x33FF], // CJK punctuation, Hiragana, Katakana, Bopomofo, Hangul Compat, CJK Compat
+    [0x3400, 0x4DBF], // CJK Extension A
+    [0x4E00, 0x9FFF], // CJK Unified Ideographs
+    [0xA000, 0xA4CF], // Yi
+    [0xA960, 0xA97F], // Hangul Jamo Extended-A
+    [0xAC00, 0xD7FF], // Hangul Syllables
+    [0xF900, 0xFAFF], // CJK Compatibility Ideographs
+    [0xFB00, 0xFB4F], // Hebrew/Arabic presentation forms
+    [0xFB50, 0xFDFF],
+    [0xFE70, 0xFEFF],
+    [0xFF00, 0xFFEF]  // Fullwidth / halfwidth forms
+  ];
+
+  function isNonLatinCode(code) {
+    for (var i = 0; i < NON_LATIN_RANGES.length; i++) {
+      if (code >= NON_LATIN_RANGES[i][0] && code <= NON_LATIN_RANGES[i][1]) return true;
+    }
+    return false;
+  }
+
+  function isEnglishOnly(text) {
+    if (!text) return true;
+    for (var i = 0; i < text.length; i++) {
+      var code = text.charCodeAt(i);
+      if (code >= 0xD800 && code <= 0xDBFF && i + 1 < text.length) {
+        var low = text.charCodeAt(i + 1);
+        if (low >= 0xDC00 && low <= 0xDFFF) {
+          var cp = (code - 0xD800) * 0x400 + (low - 0xDC00) + 0x10000;
+          i++;
+          // CJK Extension B+ and other rare scripts sit below the
+          // emoji range; emoji and other symbols from U+1F000 up are ok.
+          if (cp < 0x1F000) return false;
+          continue;
+        }
+      }
+      if (isNonLatinCode(code)) return false;
+    }
+    return true;
+  }
+
+  function showEnglishOnlyNotice() {
+    statusEl.textContent = 'English only, please. 🐸';
+    setTimeout(function () {
+      if (statusEl.textContent === 'English only, please. 🐸') statusEl.textContent = '';
+    }, 3000);
+  }
+
   function isAdmin() {
     try { return localStorage.getItem('frogChatAdmin') === '1'; } catch (e) { return false; }
   }
@@ -89,10 +158,10 @@
     var hr = Math.floor(diff / 60);
     if (hr < 24) return hr + 'h ago';
     if (now - d < 7 * 86400000) {
-      return d.toLocaleDateString(undefined, { weekday: 'short' }) + ' ' +
-        d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      return d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' +
+        d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     }
-    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
 
   function dayLabel(ts) {
@@ -104,7 +173,7 @@
     var days = Math.floor((startOfToday - startOfMsg) / 86400000);
     if (days <= 0) return 'Today';
     if (days === 1) return 'Yesterday';
-    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
   function scrollToBottom() {
@@ -191,7 +260,8 @@
   function initPinned() {
     db.collection('frogpaperChatConfig').doc('pinned')
       .onSnapshot(function (doc) {
-        var text = doc.exists ? (doc.data().text || '') : '';
+        var raw = doc.exists ? (doc.data().text || '') : '';
+        var text = isEnglishOnly(raw) ? raw : '';
         if (pinnedBar && pinnedText) {
           pinnedBar.classList.toggle('is-visible', !!text);
           pinnedText.textContent = text;
@@ -251,7 +321,7 @@
     var name = document.createElement('span');
     name.className = 'chat-msg-name';
     name.style.color = data.color || 'var(--muted)';
-    name.textContent = data.displayName || 'Anonymous';
+    name.textContent = (data.displayName && isEnglishOnly(data.displayName)) ? data.displayName : 'Anonymous';
     var time = document.createElement('span');
     time.textContent = formatTime(data.timestamp);
     meta.appendChild(name);
@@ -282,6 +352,7 @@
         if (next === null) return;
         next = next.trim().slice(0, 500);
         if (!next || next === data.text) return;
+        if (!isEnglishOnly(next)) { showEnglishOnlyNotice(); return; }
         db.collection('frogpaperChat').doc(docId)
           .update({ text: next, edited: true })
           .catch(function (err) {
@@ -349,13 +420,16 @@
           messagesEl.innerHTML = '';
           seenIds = {};
           var docs = snapshot.docs.slice().reverse();
+          var shown = 0;
           docs.forEach(function (doc) {
             var data = doc.data();
             seenIds[doc.id] = true;
+            if (!isEnglishOnly(data.text || '')) return;
             maybeDayDivider(data);
             messagesEl.appendChild(createMessageEl(data, doc.id));
+            shown++;
           });
-          if (!snapshot.docs.length) {
+          if (!shown) {
             var empty = document.createElement('div');
             empty.className = 'chat-empty';
             empty.innerHTML = 'No messages yet.<br>Be the first to say hi! 🐸';
@@ -375,8 +449,12 @@
           }
           if (change.type === 'modified') {
             var mod = messagesEl.querySelector('[data-id="' + change.doc.id + '"]');
+            var fresh = change.doc.data();
+            if (!isEnglishOnly(fresh.text || '')) {
+              if (mod) mod.remove();
+              return;
+            }
             if (mod) {
-              var fresh = change.doc.data();
               var bubble = mod.querySelector('.chat-bubble');
               if (bubble) bubble.textContent = fresh.text || '';
               var metaEdited = mod.querySelector('.chat-msg-meta');
@@ -386,6 +464,10 @@
                 ed.textContent = '· edited';
                 metaEdited.appendChild(ed);
               }
+            } else {
+              maybeDayDivider(fresh);
+              messagesEl.appendChild(createMessageEl(fresh, change.doc.id));
+              if (isAtBottom) scrollToBottom();
             }
             return;
           }
@@ -400,6 +482,7 @@
               pending.querySelector('.chat-bubble').textContent === data.text) {
             pending.remove();
           }
+          if (!isEnglishOnly(data.text || '')) return;
           onNewMessage(data);
           maybeDayDivider(data);
           messagesEl.appendChild(createMessageEl(data, change.doc.id));
@@ -416,12 +499,17 @@
     try {
       name = localStorage.getItem('frogChatName');
     } catch (e) { /* private mode */ }
-    if (name) return name;
+    if (name && isEnglishOnly(name)) return name;
 
-    name = window.prompt('What should we call you in the chat?', '');
+    name = window.prompt('What should we call you in the chat? (English letters only)', '');
     if (name && name.trim()) {
       name = name.trim().slice(0, 30);
-    } else {
+      if (!isEnglishOnly(name)) {
+        showEnglishOnlyNotice();
+        name = '';
+      }
+    }
+    if (!name) {
       var adj = ['Chill', 'Cosmic', 'Groovy', 'Zen', 'Epic', 'Mellow', 'Frosty', 'Nimble'];
       var noun = ['Frog', 'Toad', 'Newt', 'Tadpole', 'Bullfrog', 'Treefrog'];
       name = adj[Math.floor(Math.random() * adj.length)] +
@@ -437,6 +525,7 @@
   function sendMessage() {
     var text = inputEl.value.trim();
     if (!text || !userId) return;
+    if (!isEnglishOnly(text)) { showEnglishOnlyNotice(); return; }
 
     var now = Date.now();
     if (!hasSentOnce && openedAt && now - openedAt < OPEN_TRAP_MS) {
