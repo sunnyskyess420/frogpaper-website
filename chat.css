@@ -41,7 +41,7 @@
   justify-content: center;
   font-size: 28px;
   line-height: 1;
-  background: linear-gradient(135deg, var(--mint), #4ecf96);
+  background: linear-gradient(135deg, var(--mint), var(--mint-deep, #4ecf96));
   color: var(--mint-ink);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(112, 225, 177, 0.12);
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
@@ -110,6 +110,7 @@
   display: none;
   flex-direction: column;
   background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
@@ -170,6 +171,7 @@
   border-radius: 50%;
   border: none;
   background: transparent;
+  color: var(--muted);
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
@@ -188,8 +190,8 @@
   align-items: center;
   gap: 8px;
   padding: 9px 14px;
-  background: rgba(242, 164, 95, 0.1);
-  border-bottom: 1px solid rgba(242, 164, 95, 0.3);
+  background: var(--pinned-bg);
+  border-bottom: 1px solid var(--pinned-border);
   color: var(--pumpkin);
   font-size: 13px;
   font-weight: 700;
@@ -289,7 +291,9 @@
 
 .chat-msg.own .chat-bubble {
   background: rgba(112, 225, 177, 0.14);
+  background: color-mix(in srgb, var(--mint) 14%, var(--surface));
   border-color: rgba(112, 225, 177, 0.35);
+  border-color: color-mix(in srgb, var(--mint) 35%, var(--surface));
   border-bottom-left-radius: 16px;
   border-bottom-right-radius: 4px;
 }
@@ -438,6 +442,61 @@
   font-size: 14px;
   padding: 32px 16px;
   line-height: 1.6;
+}
+
+/* =============================================================
+   App themes for the embedded Pond
+   FrogPaper Web and the Android app open chat.html?theme=<id>;
+   chat.html puts data-chat-theme on <html>. Tokens mirror the
+   palettes in the app's src/theme.js, so the chat matches the
+   theme picked in the app. No attribute = the site's own look.
+   ============================================================= */
+html[data-chat-theme="halloween"] {
+  --bg: #140D1C; --bg-deep: #140D1C; --surface: #1D1329; --surface-soft: #171025; --surface-raised: #2A1D38;
+  --border: #4A3060; --border-strong: #5F4278; --text: #F3E9D9; --muted: #B09CC6; --muted-dim: #B09CC6;
+  --mint: #FF8C1A; --mint-bright: #D97218; --mint-deep: #D97218; --mint-ink: #140D1C;
+  --pumpkin: #FFC857; --pinned-bg: #34252e; --pinned-border: #614937;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+html[data-chat-theme="christmas"] {
+  --bg: #0B1F14; --bg-deep: #0B1F14; --surface: #12291B; --surface-soft: #0E2118; --surface-raised: #1A3524;
+  --border: #2E5C3F; --border-strong: #40603F; --text: #FBF3E4; --muted: #9DBFA9; --muted-dim: #9DBFA9;
+  --mint: #FBBF24; --mint-bright: #B45309; --mint-deep: #B45309; --mint-ink: #0B1F14;
+  --pumpkin: #FB923C; --pinned-bg: #29341e; --pinned-border: #584825;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+html[data-chat-theme="classic"] {
+  --bg: #0B1220; --bg-deep: #0B1220; --surface: #121D30; --surface-soft: #0F1828; --surface-raised: #1C2B45;
+  --border: #20304A; --border-strong: #35507A; --text: #E7EEF7; --muted: #8DA2BC; --muted-dim: #8DA2BC;
+  --mint: #34D399; --mint-bright: #10B981; --mint-deep: #10B981; --mint-ink: #0B1220;
+  --pumpkin: #FBBF24; --pinned-bg: #292d2f; --pinned-border: #584e2c;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+html[data-chat-theme="ocean"] {
+  --bg: #061824; --bg-deep: #061824; --surface: #0D2534; --surface-soft: #091E2B; --surface-raised: #14334A;
+  --border: #1E4258; --border-strong: #2A5B78; --text: #E4F1F7; --muted: #8FB3C4; --muted-dim: #8FB3C4;
+  --mint: #22D3EE; --mint-bright: #0E7490; --mint-deep: #0E7490; --mint-ink: #061824;
+  --pumpkin: #FBBF24; --pinned-bg: #253432; --pinned-border: #54532f;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+html[data-chat-theme="sakura"] {
+  --bg: #170D16; --bg-deep: #170D16; --surface: #241325; --surface-soft: #1C0F1D; --surface-raised: #33192F;
+  --border: #4E2A4A; --border-strong: #5E3155; --text: #F8E9F2; --muted: #C79DB8; --muted-dim: #C79DB8;
+  --mint: #F472B6; --mint-bright: #BE185D; --mint-deep: #BE185D; --mint-ink: #170D16;
+  --pumpkin: #FCD34D; --pinned-bg: #3a2629; --pinned-border: #654d31;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+html[data-chat-theme="daylight"] {
+  --bg: #F4F7FA; --bg-deep: #F4F7FA; --surface: #FFFFFF; --surface-soft: #EDF2F7; --surface-raised: #E7EDF4;
+  --border: #D5DEE8; --border-strong: #C3D0DC; --text: #14202B; --muted: #55677A; --muted-dim: #55677A;
+  --mint: #0F766E; --mint-bright: #0B5C55; --mint-deep: #0B5C55; --mint-ink: #F4F7FA;
+  --pumpkin: #7A4A12; --pinned-bg: #f6efe6; --pinned-border: #e3d0b5;
+  --shadow: 0 30px 80px rgba(20, 32, 43, 0.18);
 }
 
 @media (max-width: 480px) {

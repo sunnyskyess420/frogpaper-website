@@ -7,7 +7,26 @@
 <title>🐸 The Pond — FrogPaper Community Chat</title>
 <meta name="description" content="The FrogPaper community chat. Talk with other FrogPaper users in real time." />
 <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-<link rel="stylesheet" href="chat.css?v=1.2.0" />
+<script>
+  /* Theme chosen inside FrogPaper Web / Android: chat.html?theme=<id>.
+     Runs before the stylesheet so the page never flashes the default palette,
+     and tells the browser chrome (address bar) the matching background. */
+  (function () {
+    var bgs = {
+      halloween: '#140D1C', christmas: '#0B1F14', classic: '#0B1220',
+      ocean: '#061824', sakura: '#170D16', daylight: '#F4F7FA'
+    };
+    try {
+      var t = new URLSearchParams(window.location.search).get('theme');
+      if (t && Object.prototype.hasOwnProperty.call(bgs, t)) {
+        document.documentElement.setAttribute('data-chat-theme', t);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', bgs[t]);
+      }
+    } catch (e) { /* keep the default Pond look */ }
+  })();
+</script>
+<link rel="stylesheet" href="chat.css?v=1.3.0" />
 <style>
   /* Design tokens (mirrors site.css :root) */
   :root {
@@ -25,6 +44,8 @@
     --mint-bright: #8becc5;
     --mint-ink: #08120f;
     --pumpkin: #f2a45f;
+    --pinned-bg: #272a2f;
+    --pinned-border: #54463a;
     --radius-lg: 22px;
     --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
