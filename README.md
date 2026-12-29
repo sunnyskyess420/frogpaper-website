@@ -5,13 +5,22 @@ A faithful static clone of the **FrogPaper** marketing site
 vanilla **HTML + Tailwind (CDN) + CSS + JS** so it can be deployed
 straight to **GitHub Pages** with zero build step.
 
-The site markets both FrogPaper apps: the Windows desktop release (pinned
-installer links) and **FrogPaper Mobile for Android**, whose download button
+The site markets all three FrogPaper apps: the Windows desktop release (pinned
+installer links), **FrogPaper Mobile for Android**, whose download button
 always resolves
-`github.com/sunnyskyess420/frogpaper-mobile/releases/latest/download/FrogPaper-release-signed.apk`.
+`github.com/sunnyskyess420/frogpaper-mobile/releases/latest/download/FrogPaper-release-signed.apk`,
+and **FrogPaper Web** at `https://sunnyskyess420.github.io/frogpaper-web/`
+(linked from the hero, the platform cards, the Downloads page and the footer).
 Keep the APK asset name stable when publishing a mobile release, and refresh
-the hardcoded Android version/size in `index.html` (header banner, Downloads
-card, Mobile section, Release Notes card).
+the Android version/size/SHA fallbacks in `index.html` and `downloads.html`
+when the live GitHub lookup cannot run. `site.js` fills the live Android
+version, size, SHA-256 and download counts from the GitHub API at load time.
+
+Screenshots of the running apps live in `assets/img/`: `windows-screenshot.webp`
+(and `-2` for the expanded More options), `web-screenshot.webp` /
+`web-screenshot-gallery.webp`, plus `mobile-example-*.jpg` for the Android
+phone frames. `social-preview.jpg` / `frogpaper-preview.jpg` are the 1200x630
+share cards and should be refreshed whenever the desktop UI changes.
 
 ## What's inside
 

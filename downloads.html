@@ -27,11 +27,11 @@
   "name": "FrogPaper Desktop",
   "applicationCategory": "DesktopApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.12.1",
-  "datePublished": "2026-12-12",
+  "softwareVersion": "1.13.0",
+  "datePublished": "2026-12-29",
   "description": "A cozy, free and open-source AI wallpaper studio for Windows. Generate, curate and rotate wallpapers with 6 AI image generation providers, structured prompt building with negative prompt presets, a visual gallery with tagging and style filters, slideshow automation, text overlays, and native Windows wallpaper integration. No browser, no server, no account.",
   "url": "https://sunnyskyess420.github.io/frogpaper-website/",
-  "downloadUrl": "https://github.com/sunnyskyess420/frogpaper/releases/download/v1.12.1/FrogPaper-Setup-1.12.1.exe",
+  "downloadUrl": "https://github.com/sunnyskyess420/frogpaper/releases/download/v1.13.0/FrogPaper-Setup-1.13.0.exe",
   "screenshot": "https://sunnyskyess420.github.io/frogpaper-website/frogpaper-preview.jpg",
   "featureList": [
     "Connects to 6 AI image providers (Pollinations, Cloudflare Workers AI, Hugging Face, Prodia, Replicate, Fal.ai)",
@@ -39,6 +39,8 @@
     "Visual gallery with tagging and style filters",
     "Tag-filtered wallpaper rotation",
     "Optional Christmas pack for festive-only random prompts",
+    "Collapsible More options group with hover hints on every field",
+    "Settings window that remembers the last category and resets to defaults",
     "Slideshow automation",
     "Text overlays",
     "Native Windows wallpaper integration"
@@ -64,7 +66,7 @@
   "applicationCategory": "MobileApplication",
   "operatingSystem": "Android 7.0+",
   "softwareVersion": "1.19.0",
-  "datePublished": "2026-11-29",
+  "datePublished": "2026-12-22",
   "description": "AI wallpaper studio for Android. Generate phone wallpapers from a text prompt or build them from dropdowns, keep them on the phone where they cannot be lost, and rotate them as your wallpaper. Supports Hugging Face, Gemini, Replicate and Pollinations engines.",
   "url": "https://sunnyskyess420.github.io/frogpaper-website/",
   "downloadUrl": "https://github.com/sunnyskyess420/frogpaper-mobile/releases/latest/download/FrogPaper-release-signed.apk",
@@ -90,7 +92,7 @@
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7292ab4fccc549d88be72903c30429f0"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="site.js?v=1.12.1"></script>
+<script src="site.js?v=1.13.0"></script>
 </head>
 <body class="min-h-screen">
 
@@ -110,11 +112,11 @@
     <span class="text-[10px] uppercase tracking-[0.4em] text-copper">Downloads</span>
     <h1 class="mt-4 font-heading text-[clamp(34px,7vw,56px)] font-semibold leading-[1.05] tracking-[-0.02em]">
       Take it home.<br/>
-      <em class="font-light italic">Windows or Android.</em>
+      <em class="font-light italic">Windows, Android or the web.</em>
     </h1>
     <p class="mt-6 leading-[1.6] text-muted-foreground">
-      Both builds, straight from the public release pages — nothing tracked, nothing counted but the files
-      themselves. GitHub can lag a few minutes behind.
+      The desktop installer and the Android APK come straight from the public release pages — nothing tracked,
+      nothing counted but the files themselves. GitHub can lag a few minutes behind. The web app is just a link.
     </p>
   </div>
 
@@ -123,14 +125,14 @@
     <article class="flex flex-col rounded-2xl border border-border bg-card/60 p-8">
       <div class="flex items-center justify-between gap-3">
         <span class="text-[10px] uppercase tracking-[0.3em] text-copper">Windows</span>
-        <span class="text-xs text-muted-foreground" data-windows-version>v1.12.1</span>
+        <span class="text-xs text-muted-foreground" data-windows-version>v1.13.0</span>
       </div>
       <h2 class="mt-4 font-heading text-2xl font-semibold leading-tight">FrogPaper for Windows</h2>
       <p class="mt-2 text-sm leading-[1.6] text-muted-foreground">
         64-bit installer. Closes a running copy, upgrades in place, and keeps your library and keys in
         <code class="break-all text-[11px] text-paper-muted">%LOCALAPPDATA%\FrogPaper</code>.
       </p>
-      <a href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.12.1/FrogPaper-Setup-1.12.1.exe"
+      <a href="https://github.com/sunnyskyess420/frogpaper/releases/download/v1.13.0/FrogPaper-Setup-1.13.0.exe"
          data-windows-download download
          class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-paper px-6 py-3 text-sm font-medium text-paper-foreground transition hover:bg-paper/90">
         Download for Windows
@@ -139,11 +141,11 @@
       <dl class="mt-5 space-y-2 text-[11px] leading-[1.5] text-muted-foreground">
         <div class="flex items-baseline justify-between gap-3">
           <dt>Installer size</dt>
-          <dd class="big text-paper" data-windows-size>69 MB</dd>
+          <dd class="big text-paper" data-windows-size>72 MB</dd>
         </div>
         <div>
           <dt>SHA-256</dt>
-          <dd class="mt-1 break-all font-mono text-[10px] text-paper-muted" data-windows-sha256>E091EB1B312C4D914C9CA3C31490774BD741774F212EC298457148A5DA16BEBA</dd>
+          <dd class="mt-1 break-all font-mono text-[10px] text-paper-muted" data-windows-sha256>2325D173BF25AC9C6DCF3FF1A0245509374B317D22624F32237A2E8A8E8D46C6</dd>
         </div>
       </dl>
       <a href="https://github.com/sunnyskyess420/frogpaper/releases" target="_blank" rel="noopener"
@@ -176,7 +178,7 @@
         </div>
         <div>
           <dt>APK SHA-256</dt>
-          <dd class="mt-1 break-all font-mono text-[10px] text-paper-muted" data-android-sha256>c3520672e6b520fd107c1e3cef611971d664a81c2bc728a04d4f38ee4b6cdf09</dd>
+          <dd class="mt-1 break-all font-mono text-[10px] text-paper-muted" data-android-sha256>C3520672E6B520FD107C1E3CEF611971D664A81C2BC728A04D4F38EE4B6CDF09</dd>
         </div>
       </dl>
       <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-medium text-copper">
@@ -187,6 +189,21 @@
       </div>
     </article>
 
+  </div>
+
+  <div class="mt-4 grid gap-6 rounded-2xl border border-border bg-card/60 p-8 md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <span class="text-[10px] uppercase tracking-[0.3em] text-copper">Web</span>
+      <h2 class="mt-4 font-heading text-2xl font-semibold leading-tight">FrogPaper in your browser</h2>
+      <p class="mt-2 text-sm leading-[1.6] text-muted-foreground">
+        Nothing to install. Open the web app and generate right away — its gallery lives in your browser,
+        and saved wallpapers go to your Downloads folder.
+      </p>
+    </div>
+    <a href="https://sunnyskyess420.github.io/frogpaper-web/" target="_blank" rel="noopener"
+       class="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/60 px-6 py-3 text-sm font-medium text-paper transition hover:border-copper/40 hover:text-copper md:justify-self-end">
+      Open the web app
+    </a>
   </div>
 
   <div class="mt-12 rounded-2xl border border-border bg-card/60 p-8">
@@ -256,7 +273,7 @@
   <div class="mt-14 flex flex-wrap gap-3">
     <a href="https://github.com/sunnyskyess420/frogpaper/releases" class="inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3 text-sm font-medium text-paper-foreground transition hover:bg-paper/90">Every Windows release</a>
     <a href="https://github.com/sunnyskyess420/frogpaper-mobile/releases" class="inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-6 py-3 text-sm font-medium text-paper transition hover:border-copper/40 hover:text-copper">Every Android release</a>
-    <a href="index.html#mobile" class="inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-6 py-3 text-sm font-medium text-paper transition hover:border-copper/40 hover:text-copper">About the Android app</a>
+    <a href="index.html#android" class="inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-6 py-3 text-sm font-medium text-paper transition hover:border-copper/40 hover:text-copper">About the Android app</a>
   </div>
 
 </main>
@@ -287,7 +304,7 @@
   // at a real file instead of a release-notes page.
   // *** BUMP ON EVERY WINDOWS RELEASE (also bump the static href in the HTML). ***
   var FALLBACK_WIN_INSTALLER =
-    'https://github.com/sunnyskyess420/frogpaper/releases/download/v1.12.1/FrogPaper-Setup-1.12.1.exe';
+    'https://github.com/sunnyskyess420/frogpaper/releases/download/v1.13.0/FrogPaper-Setup-1.13.0.exe';
 
   var totalEl = document.getElementById('total');
   var labelEl = document.getElementById('totalLabel');
