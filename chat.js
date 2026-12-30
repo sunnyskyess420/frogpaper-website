@@ -258,6 +258,21 @@
      Pinned message (admin only)
      ----------------------------------------------------------- */
   function initPinned() {
+    function layoutPinned() {
+      if (!pinnedBar) return;
+      var headerEl = pinnedBar.previousElementSibling;
+      if (headerEl) pinnedBar.style.top = headerEl.offsetHeight + 'px';
+
+      if (standalone && messagesEl) {
+        if (pinnedBar.classList.contains('is-visible')) {
+          var pinnedHeight = Math.ceil(pinnedBar.getBoundingClientRect().height);
+          messagesEl.style.paddingTop = (pinnedHeight + 9) + 'px';
+        } else {
+          messagesEl.style.paddingTop = '';
+        }
+      }
+    }
+
     db.collection('frogpaperChatConfig').doc('pinned')
       .onSnapshot(function (doc) {
         var raw = doc.exists ? (doc.data().text || '') : '';
@@ -265,19 +280,12 @@
         if (pinnedBar && pinnedText) {
           pinnedBar.classList.toggle('is-visible', !!text);
           pinnedText.textContent = text;
-          var headerEl = pinnedBar.previousElementSibling;
-          if (headerEl) pinnedBar.style.top = headerEl.offsetHeight + 'px';
+          layoutPinned();
         }
       }, function () { /* ignore */ });
 
-    if (pinnedBar) {
-      var placePinned = function () {
-        var headerEl = pinnedBar.previousElementSibling;
-        if (headerEl) pinnedBar.style.top = headerEl.offsetHeight + 'px';
-      };
-      placePinned();
-      window.addEventListener('resize', placePinned);
-    }
+    layoutPinned();
+    window.addEventListener('resize', layoutPinned);
 
     if (pinBtn) {
       pinBtn.addEventListener('click', function () {
