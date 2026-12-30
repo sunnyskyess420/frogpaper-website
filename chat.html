@@ -101,7 +101,7 @@
     </div>
     <button id="chatPin" class="chat-icon-btn" type="button" title="Pin a message (admin)" aria-label="Pin a message">📌</button>
     <button id="chatSound" class="chat-icon-btn" type="button" title="Toggle sounds" aria-label="Toggle chat sounds">🔊</button>
-    <a class="chat-icon-btn" href="/" title="Back to FrogPaper" aria-label="Back to FrogPaper" style="text-decoration:none;">←</a>
+    <a id="chatBack" class="chat-icon-btn" href="./" title="Back to FrogPaper" aria-label="Back to FrogPaper" style="text-decoration:none;">←</a>
   </div>
   <div id="chatPinned" class="chat-pinned">
     <span aria-hidden="true">📌</span>
@@ -116,6 +116,33 @@
   </div>
   <div id="chatStatus" class="chat-status" aria-live="polite"></div>
 </div>
+
+<script>
+  /* Back button. This page runs in three places:
+       - on the website (chat.html opened directly): the plain link above
+         goes to the site home. It is relative ("./") on purpose - an
+         absolute "/" is the root of sunnyskyess420.github.io, which is a 404
+         because the site lives under /frogpaper-website/.
+       - inside FrogPaper Web (an iframe): a link would load inside the frame,
+         so ask the app to show its Home tab instead (the app listens for this
+         message in ChatScreen.web.js).
+       - inside the Android app (a WebView): the app has its own tab bar and
+         there is no page to go back to, so the button is hidden. */
+  (function () {
+    var back = document.getElementById('chatBack');
+    if (!back) return;
+    if (window.ReactNativeWebView) { back.style.display = 'none'; return; }
+    var embedded = false;
+    try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+    if (!embedded) return;
+    back.addEventListener('click', function (e) {
+      e.preventDefault();
+      try {
+        window.parent.postMessage({ type: 'frogpaper:pond-back' }, window.location.origin);
+      } catch (err) { /* nothing to tell */ }
+    });
+  })();
+</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
